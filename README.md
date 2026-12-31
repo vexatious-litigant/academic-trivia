@@ -1,3 +1,11 @@
+# Scholar Trivia
+
+The [standalone web edition](web/README.md) lives in `web/` and builds into `docs/`. Download [docs/index.html](docs/index.html) and open it locally to play without a backend. The GitHub Pages branch is `gh-pages`.
+
+The original Expo development environment is documented below. It is independent of the static web edition.
+
+---
+
 # expo
 
 A small starter for a mobile app with a backend: **FastAPI with MongoDB**

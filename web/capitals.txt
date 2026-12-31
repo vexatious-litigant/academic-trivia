@@ -1,0 +1,50 @@
+3|Alabama|Montgomery|Birmingham|Tuscaloosa|Mobile
+2|Alaska|Juneau|Anchorage|Fairbanks|Nome
+1|Arizona|Phoenix|Flagstaff|Tucson|Tempe
+2|Arkansas|Little Rock|Fayetteville|Fort Smith|Hot Springs
+1|California|Sacramento|San Francisco|San Diego|Los Angeles
+1|Colorado|Denver|Boulder|Aspen|Colorado Springs
+3|Connecticut|Hartford|Bridgeport|New Haven|Stamford
+4|Delaware|Dover|Wilmington|Newark|Lewes
+2|Florida|Tallahassee|Orlando|Miami|Tampa
+1|Georgia, the U.S. state|Atlanta|Savannah|Macon|Augusta
+1|Hawaii|Honolulu|Hilo|Kailua|Lahaina
+2|Idaho|Boise|Idaho Falls|Nampa|Twin Falls
+2|Illinois|Springfield|Chicago|Peoria|Urbana
+1|Indiana|Indianapolis|Fort Wayne|Evansville|Gary
+3|Iowa|Des Moines|Iowa City|Cedar Rapids|Ames
+3|Kansas|Topeka|Wichita|Lawrence|Overland Park
+4|Kentucky|Frankfort|Lexington|Louisville|Bowling Green
+2|Louisiana|Baton Rouge|New Orleans|Lafayette|Shreveport
+4|Maine|Augusta|Portland|Bangor|Bar Harbor
+3|Maryland|Annapolis|Baltimore|Bethesda|Frederick
+1|Massachusetts|Boston|Cambridge|Salem|Worcester
+3|Michigan|Lansing|Detroit|Grand Rapids|Ann Arbor
+2|Minnesota|Saint Paul|Minneapolis|Duluth|Rochester
+3|Mississippi|Jackson|Oxford|Biloxi|Hattiesburg
+4|Missouri|Jefferson City|Kansas City|St. Louis|Springfield
+4|Montana|Helena|Billings|Bozeman|Missoula
+3|Nebraska|Lincoln|Omaha|Kearney|Grand Island
+3|Nevada|Carson City|Las Vegas|Reno|Henderson
+4|New Hampshire|Concord|Manchester|Nashua|Portsmouth
+3|New Jersey|Trenton|Newark|Jersey City|Princeton
+2|New Mexico|Santa Fe|Albuquerque|Taos|Roswell
+2|New York State|Albany|New York City|Rochester|Buffalo
+2|North Carolina|Raleigh|Charlotte|Durham|Asheville
+4|North Dakota|Bismarck|Fargo|Grand Forks|Minot
+2|Ohio|Columbus|Cincinnati|Cleveland|Toledo
+1|Oklahoma|Oklahoma City|Tulsa|Norman|Lawton
+3|Oregon|Salem|Portland|Eugene|Bend
+3|Pennsylvania|Harrisburg|Pittsburgh|Philadelphia|Allentown
+2|Rhode Island|Providence|Newport|Warwick|Pawtucket
+3|South Carolina|Columbia|Charleston|Greenville|Myrtle Beach
+4|South Dakota|Pierre|Sioux Falls|Rapid City|Aberdeen
+1|Tennessee|Nashville|Memphis|Knoxville|Chattanooga
+1|Texas|Austin|Dallas|Houston|San Antonio
+1|Utah|Salt Lake City|Provo|Ogden|Park City
+4|Vermont|Montpelier|Burlington|Rutland|Bennington
+2|Virginia|Richmond|Alexandria|Norfolk|Charlottesville
+3|Washington State|Olympia|Seattle|Tacoma|Spokane
+3|West Virginia|Charleston|Wheeling|Huntington|Morgantown
+2|Wisconsin|Madison|Milwaukee|Green Bay|Kenosha
+3|Wyoming|Cheyenne|Jackson|Casper|Laramie
