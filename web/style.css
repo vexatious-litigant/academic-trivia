@@ -154,3 +154,5 @@ dialog .action .primary{width:auto;flex:1}
 .tile b{font:600 19px/26px dm-sans,Arial,sans-serif}
 .tile svg{margin:2px}
 }
+
+.notice .explanation,.review .explanation{margin:10px 0 0;font-size:15px;line-height:1.55}

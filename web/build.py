@@ -18,13 +18,33 @@ for row in (src/'capitals.txt').read_text().splitlines():
     bank['geography'].append((int(level),f'What is the capital of {place}?',capital,[],others))
 
 questions = {}
+prompts = set()
+def add_question(k, level, question, answer, aliases, others, explanation=''):
+    if k not in labels or type(level) is not int or level not in range(1, 6):
+        raise ValueError(f'Invalid category or level: {question}')
+    if not all(isinstance(x, str) and x.strip() for x in [question, answer, *aliases, *others]):
+        raise ValueError(f'Empty or invalid question field: {question}')
+    if not isinstance(explanation, str):
+        raise ValueError(f'Invalid explanation: {question}')
+    wrong = {x.strip().casefold() for x in others}
+    if len(others) != 3 or len(wrong) != 3 or any(x.strip().casefold() in wrong for x in [answer, *aliases]):
+        raise ValueError(f'Ambiguous multiple choice answers: {question}')
+    prompt = ' '.join(question.casefold().split())
+    qid = hashlib.sha256(question.encode()).hexdigest()[:16]
+    if prompt in prompts or qid in questions:
+        raise ValueError(f'Duplicate prompt: {question}')
+    prompts.add(prompt)
+    questions[qid] = dict(id=qid,cat=k,level=level,q=question,a=answer,aliases=aliases,wrong=others)
+    if explanation:
+        questions[qid]['explanation'] = explanation
+
 for k, items in bank.items():
     assert {row[0] for row in items} == {1,2,3,4,5}
     for level, question, answer, aliases, others in items:
-        assert len(others)==3 and len(set([answer,*others]))==4
-        qid = hashlib.sha256(question.encode()).hexdigest()[:16]
-        assert qid not in questions
-        questions[qid] = dict(id=qid,cat=k,level=level,q=question,a=answer,aliases=aliases,wrong=others)
+        add_question(k, level, question, answer, aliases, others)
+for row in json.loads((src/'questions.json').read_text(encoding='utf-8')):
+    add_question(row['category'], row['level'], row['question'], row['answer'],
+                 row['aliases'], row['distractors'], row.get('explanation', ''))
 def js(x):
     return json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 def b64(path):

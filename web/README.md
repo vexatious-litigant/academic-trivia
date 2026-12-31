@@ -6,7 +6,7 @@ The site stores seen question IDs, the active round, settings and the last 50 co
 
 ## Build and test from the repository root
 
-Use Python 3.10+ and npm. The compiler reads only the literal SEED and CATEGORIES tables in backend/seed_data.py and includes the extra questions in web/build.py and web/capitals.txt. It cannot retrieve generated questions from a remote database. Rebuild after changing the source or bank.
+Use Python 3.10+ and npm. The compiler combines the original 238 seed questions in backend/seed_data.py with the 53 web additions and 868 recovered questions in web/questions.json. The latter contains only gameplay fields from the Emergent export. The identical seed records and internal database fields are omitted. No remote data is needed. Question IDs are derived from the exact prompt text to preserve saved progress. Questions with the same answer are spaced apart when the filters allow it. Rebuild after changing the source or bank.
 
 ```sh
 npm ci --ignore-scripts --prefix web

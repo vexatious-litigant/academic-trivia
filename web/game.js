@@ -31,7 +31,7 @@ function shuffle(items){
 }
 function normalize(s){
   return s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[’']/g,'').replace(/&/g,' and ')
-    .replace(/[^a-z0-9]+/g,' ').trim().replace(/^(?:the|a|an) /,'').replace(/^st /,'saint ')
+    .replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/^(?:the|a|an) /,'').replace(/^st /,'saint ')
     .replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|twenty|hundred)\b/g,
       w=>({zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,twenty:20,hundred:100})[w]).replaceAll(' ','');
 }
@@ -113,7 +113,12 @@ function subjects(){
 }
 function next(){
   const s=state.session;
-  const choices=unseen(pool());
+  const available=unseen(pool());
+  // Cross-category prompts sometimes ask for the same answer. Space them
+  // apart without excluding questions from a narrow selection.
+  const recent=new Set([...seen].slice(-30).map(id=>normalize(questions[id].a)));
+  const fresh=available.filter(q=>!recent.has(normalize(q.a)));
+  const choices=fresh.length ? fresh : available;
   if(!choices.length){
     if(s) {s.waiting=true;go('game');}
     else promptBox('All questions seen','You’ve seen every question in this selection. Start a new cycle for this selection only? Your ledger stays intact.','Start new cycle','cycle');
@@ -153,6 +158,9 @@ function stats(rows){
   const t=tally(rows);
   return '<div class="stats">'+[[t.correct+' / '+t.total,'Correct'],[t.points+' / '+t.possible,'Points'],[t.help,'Assisted']].map(([v,k])=>'<div><strong>'+v+'</strong><small>'+k+'</small></div>').join('')+'</div>';
 }
+function explanation(q){
+  return q.explanation ? '<p class="explanation">'+esc(q.explanation)+'</p>' : '';
+}
 function game(){
   const s=state.session,q=questions[s.id],r=s.records.at(-1);
   const fixed=s.setup.mode==='exam',n=s.records.length;
@@ -161,7 +169,7 @@ function game(){
   let content='';
   if(s.answered)content=`<div role="status" class="notice ${r.ok?'':'miss'}">
     <div class="line"><strong>${r.ok?'Correct':r.response?'Incorrect':'Skipped'}</strong><b>+${r.points} / ${r.level} pts</b></div>
-    ${!r.ok&&r.response?'<p>Your answer: '+esc(r.response)+'</p>':''}<p>Answer: <b>${esc(q.a)}</b></p>
+    ${!r.ok&&r.response?'<p>Your answer: '+esc(r.response)+'</p>':''}<p>Answer: <b>${esc(q.a)}</b></p>${explanation(q)}
     </div><div class="action"><small>${r.help?'Four choices · half credit':'Free recall · full credit'}</small>${button(last?'finish':'next',(last?'See results':'Next question')+icon('arrow-right'),'primary')}</div>`;
   else if(s.choices)content=`<div class="grid">${s.choices.map((x,i)=>button('pick '+i,'<i>'+('ABCD'[i])+'</i>'+esc(x),'answer')).join('')}</div>
     <div class="line" style="margin-top:12px"><small>Half credit · ${q.level/2} points available</small>${button('skip','Skip '+icon('skip-forward',15))}</div>`;
@@ -187,7 +195,7 @@ function results(){
   <div class="action">${button('home','Change settings')}${button('again','Play again '+icon('arrow-right'),'primary')}</div></section>
   <h3 style="margin-top:26px">Answer review</h3>
   ${s.records.map(r=>{const q=questions[r.id];return q?`<div class="review"><div class="line"><small>${esc(labels[q.cat])} · Level ${r.level}${r.help?' · Assisted':''}</small><b>${r.points}/${r.level} pts</b></div>
-    <p>${esc(q.q)}</p><b>${r.ok?'✓ ':''}${esc(q.a)}</b>${r.ok?'':'<small>'+(r.response?'You answered: '+esc(r.response):'Skipped')+'</small>'}</div>`:''}).join('')}</div>`;
+    <p>${esc(q.q)}</p><b>${r.ok?'✓ ':''}${esc(q.a)}</b>${r.ok?'':'<small>'+(r.response?'You answered: '+esc(r.response) :'Skipped')+'</small>'}${explanation(q)}</div>`:''}).join('')}</div>`;
 }
 function library(){
   return banner('Question bank',bank.length+' questions across '+cats.length+' disciplines, saved for offline play.')+

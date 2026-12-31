@@ -1,4 +1,4 @@
-const cacheName = 'scholar-trivia-5b56b37dee1e8401';
+const cacheName = 'scholar-trivia-468186d5b1a4f822';
 const page = new URL('./index.html', self.registration.scope).href;
 self.addEventListener('install', e => e.waitUntil((async () => {
   const cache = await caches.open(cacheName);

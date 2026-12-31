@@ -18,7 +18,24 @@ with sync_playwright() as p:
   def click(a):
    page.locator('[data-action="'+a+'"]').first.click()
    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),a
-  assert page.evaluate('bank.every(q=>grade(q,q.a)&&q.wrong.every(w=>!grade(q,w)))')
+  assert page.evaluate("""bank.every(q =>
+    [q.a,...q.aliases].every(a => grade(q,a)) &&
+    q.wrong.every(w=>!grade(q,w)) &&
+    new Set([q.a,...q.wrong].map(normalize)).size===4)""")
+  assert page.evaluate("bank.filter(q=>q.explanation).length") >= 868
+  page.evaluate("""() => {
+    const q=bank.find(q=>q.explanation);
+    state.session={id:q.id,setup:structuredClone(state.setup),records:[]};
+    draw();
+  }""")
+  recovered=page.evaluate('questions[state.session.id]')
+  page.fill('input',recovered['a'])
+  page.press('input','Enter')
+  assert page.locator('.notice .explanation').text_content()==recovered['explanation']
+  click('end');click('finish')
+  assert page.locator('.review .explanation').text_content()==recovered['explanation']
+  page.evaluate('localStorage.clear()')
+  page.reload()
   click('level 3');click('subjects');click('cat science');click('cat history');click('apply');click('start')
   q=page.evaluate('questions[state.session.id]')
   assert q['level']==3 and q['cat'] in ['science','history']
